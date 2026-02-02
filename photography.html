@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photography - Cadence Ross</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="TopNav">
+        <a href="./socialmedia.html">Social Media</a>
+        <a href="./photography.html">Photography</a>
+        <a href="./projects.html">Digital Projects</a>
+        <a href="./index.html">Home</a>
+    </div>
+
+    <hr>
+
+    <div class="photography-hero">
+        <div class="hero-overlay">
+            <h1 class="photography-title">Through My Lens</h1>
+            <p class="photography-subtitle">Capturing the Wild Beauty of Nature</p>
+        </div>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="photographer-intro">
+            <div class="intro-content">
+                <h2>📷 About My Photography</h2>
+                <p>Photography is my creative outlet where I capture the raw beauty and personality of wildlife. Each shot tells a story.</p>
+                <p>These images were captured at Brevard Zoo, where I spent time observing and connecting with the incredible creatures that call it home. My goal is to showcase the beauty, emotion, and spirit of the natural world.</p>
+            </div>
+            <div class="intro-stats">
+                <div class="stat-box">
+                    <span class="stat-number">8</span>
+                    <span class="stat-label">Featured Shots</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">1</span>
+                    <span class="stat-label">Location</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Passion</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="content-wrapper">
+        <h2 class="section-title">🌿 Wildlife Collection</h2>
+        <p class="collection-subtitle">Brevard Zoo • Florida</p>
+
+        <div class="masonry-gallery">
+            <div class="masonry-item tall">
+                <img src="/Users/cadenceross/Desktop/pawmate/iCloud Photos from Cadence Ross/IMG_1259.JPG" alt="Squirell">
+                <div class="photo-overlay">
+                    <h3>Serene Encounter</h3>
+                    <p>Squirell</p>
+                </div>
+            </div>
+
+            <div class="masonry-item">
+                <img src="/Users/cadenceross/Desktop/pawmate/iCloud Photos from Cadence Ross/IMG_1369.JPG" alt="Kookaburra bird">
+                <div class="photo-overlay">
+                    <h3>Watchful Guardian</h3>
+                    <p>Laughing Kookaburra</p>
+                </div>
+            </div>
+
+            <div class="masonry-item">
+                <img src="/Users/cadenceross/Desktop/pawmate/iCloud Photos from Cadence Ross/IMG_1361.JPG" alt="Rainbow Lorikeets pair">
+                <div class="photo-overlay">
+                    <h3>Colorful Companions</h3>
+                    <p>Rainbow Lorikeets</p>
+                </div>
+            </div>
+
+            <div class="masonry-item wide">
+                <img src="/Users/cadenceross/Desktop/pawmate/iCloud Photos from Cadence Ross/IMG_1394.JPG" alt="Eagles">
+                <div class="photo-overlay">
+                    <h3>Powerful Portrait</h3>
+                    <p>Eagles</p>
+                </div>
+            </div>
+
+            <div class="masonry-item">
+                <img src="/Users/cadenceross/Desktop/pawmate/iCloud Photos from Cadence Ross/IMG_1349.JPG" alt="Nicobar Pigeon">
+                <div class="photo-overlay">
+                    <h3>Iridescent Beauty</h3>
+                    <p>Nicobar Pigeon</p>
+                </div>
+            </div>
+
+            <div class="masonry-item">
+                <img src="/Users/cadenceross/Desktop/pawmate/iCloud Photos from Cadence Ross/IMG_1343.JPG" alt="Lorikeet bathing">
+                <div class="photo-overlay">
+                    <h3>Bath Time Joy</h3>
+                    <p>Rainbow Lorikeet</p>
+                </div>
+            </div>
+
+            <div class="masonry-item wide">
+                <img src="/Users/cadenceross/Desktop/pawmate/iCloud Photos from Cadence Ross/IMG_1339.JPG" alt="Resting kangaroo">
+                <div class="photo-overlay">
+                    <h3>Peaceful Rest</h3>
+                    <p>Red Kangaroo</p>
+                </div>
+            </div>
+
+            <div class="masonry-item tall">
+                <img src="/Users/cadenceross/Desktop/pawmate/iCloud Photos from Cadence Ross/IMG_1326.JPG" alt="Colorful macaw">
+                <div class="photo-overlay">
+                    <h3>Tropical Majesty</h3>
+                    <p>Great Green Macaw</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="content-wrapper">
+        <div class="photography-cta">
+            <h2>Want to see more of my work?</h2>
+            <p>Check out my design portfolio to see how I blend creativity with user-centered thinking.</p>
+            <a href="./projects.html" class="cta-button">View Design Projects</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Cadence Ross | UX Designer & Nature Photographer</p>
+    </footer>
+
+    <!-- Lightbox for full-size viewing -->
+    <div id="photo-lightbox" class="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="photo-lightbox-img">
+        <div id="photo-caption" class="photo-caption"></div>
+    </div>
+
+    <script>
+        // Lightbox functionality
+        const masonryItems = document.querySelectorAll('.masonry-item img');
+        const photoLightbox = document.getElementById('photo-lightbox');
+        const photoLightboxImg = document.getElementById('photo-lightbox-img');
+        const photoCaption = document.getElementById('photo-caption');
+        const closePhotoLightbox = photoLightbox.querySelector('.close-lightbox');
+
+        masonryItems.forEach(item => {
+            item.addEventListener('click', function() {
+                photoLightbox.style.display = 'flex';
+                photoLightboxImg.src = this.src;
+                const overlay = this.nextElementSibling;
+                if (overlay && overlay.classList.contains('photo-overlay')) {
+                    const title = overlay.querySelector('h3').textContent;
+                    const species = overlay.querySelector('p').textContent;
+                    photoCaption.innerHTML = `<strong>${title}</strong><br>${species}`;
+                }
+            });
+        });
+
+        closePhotoLightbox.addEventListener('click', function() {
+            photoLightbox.style.display = 'none';
+        });
+
+        photoLightbox.addEventListener('click', function(e) {
+            if (e.target === photoLightbox) {
+                photoLightbox.style.display = 'none';
+            }
+        });
+
+        // Escape key to close lightbox
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && photoLightbox.style.display === 'flex') {
+                photoLightbox.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
